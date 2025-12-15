@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cuentas</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Cuentas.styles.css" asp-append-version="true" />
+
+
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f4f4f4;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #0A1A2F;
+            color: white;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: -250px;
+            transition: left 0.3s;
+            padding-top: 60px;
+            z-index: 1000;
+        }
+
+            .sidebar.open {
+                left: 0; 
+            }
+
+            .sidebar a {
+                display: block;
+                padding: 15px;
+                color: white;
+                text-decoration: none;
+            }
+
+                .sidebar a:hover {
+                    background-color: #123456;
+                }
+
+      
+        .toggle-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background-color: #0A1A2F;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        
+        .content {
+            margin-left: 0; / no desplazado */
+            transition: margin-left 0.3s;
+            width: 100%;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+            .content.shift {
+                margin-left: 250px; 
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- BOTÓN -->
+    <button class="toggle-btn" onclick="toggleMenu()">☰</button>
+
+   
+    <div class="sidebar open" id="sidebar">
+       
+        <a asp-area="" asp-controller="Cuenta" asp-action="Index">Cuenta</a>
+        <a asp-area="" asp-controller="MovimientoCuentas" asp-action="Index">Movimientos Cuenta</a>
+    </div>
+
+   
+    <div class="content shift" id="content">
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+        <footer class="border-top footer text-muted mt-3">
+            <div class="container">
+                &copy; 2025 - Cuentas -
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+
+    </div>
+
+   
+    <script>
+        function toggleMenu() {
+            let sidebar = document.getElementById("sidebar");
+            let content = document.getElementById("content");
+
+            sidebar.classList.toggle("open");
+            content.classList.toggle("shift");
+        }
+    </script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

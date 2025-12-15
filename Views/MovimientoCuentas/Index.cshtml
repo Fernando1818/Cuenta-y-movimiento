@@ -1,0 +1,206 @@
+﻿@model IEnumerable<Cuentas.Models.MovimientoCuenta>
+
+@{
+    ViewData["Title"] = "Movimientos";
+}
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .contenedor {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .titulo-area {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        color: #0A1A2F;
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    a.crear-btn {
+        background: #0A1A2F;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+        border: 2px solid transparent;
+    }
+
+        a.crear-btn:hover {
+            background: #123456;
+            transform: translateY(-2px);
+        }
+
+    table.table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 0.95rem;
+    }
+
+    .table thead {
+        background: #0A1A2F;
+        color: white;
+    }
+
+    .table th {
+        padding: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        padding: 14px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #1f2937;
+    }
+
+        .table td.numero-cuenta {
+            text-align: center;
+        }
+
+    .table tr:hover td {
+        background: #f1f5f9;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 10px;
+    }
+
+        .acciones a {
+            display: inline-block;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white !important;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+            .acciones a:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            }
+
+            .acciones a.edit {
+                background-color: #0369a1;
+            }
+
+                .acciones a.edit:hover {
+                    background-color: #024c73;
+                }
+
+            .acciones a.details {
+                background-color: #475569;
+            }
+
+                .acciones a.details:hover {
+                    background-color: #334155;
+                }
+
+            .acciones a.delete {
+                background-color: #dc2626;
+            }
+
+                .acciones a.delete:hover {
+                    background-color: #b91c1c;
+                }
+</style>
+
+<div class="contenedor">
+
+    <div class="titulo-area">
+        <h1>Movimientos Registrados</h1>
+        <a asp-action="Create" asp-controller="MovimientoCuentas" class="crear-btn">
+            <span class="icono">＋</span> Crear Movimiento
+        </a>
+    </div>
+
+    <!-- ⭐ MENSAJES TEMP DATA -->
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Tabla de movimientos -->
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+                <th>Número de Cuenta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(item.Tipo == 1 ? "Depósito" : "Retiro")</td>
+                    <td>@item.Concepto</td>
+                    <td>@item.Monto.ToString("C")</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="numero-cuenta">@item.Cuenta?.Numero</td>
+                    <td class="acciones">
+                        <a asp-action="Edit" asp-route-id="@item.id" class="edit">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.id" class="details">Detalle</a>
+                        <a asp-action="Delete" asp-route-id="@item.id" class="delete">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- ⭐ JS para cerrar alert automáticamente -->
+<script>
+    window.setTimeout(function () {
+        var alertList = document.querySelectorAll('.alert');
+        alertList.forEach(function (alert) {
+            var bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 2000); // 2 segundos
+</script>
